@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/*
+ * Tema "Jogo do Palpite" — nova direção visual (Filipe, 2026-06-10).
+ * Refs: duvido.fun (party/bold) + perthirtysix.com (hierarquia editorial).
+ *
+ * TEMA ESCURO FIXO (sem toggle). Evitar superfícies brancas.
+ *   FUNDO base       #0B0F14  → token `background`
+ *   SUPERFÍCIE        #161B22  → token `card`
+ *   SUPERFÍCIE 2      #1C2230  → token `secondary` / muted
+ *   TEXTO claro       #E6EDF3  → token `foreground`
+ *   VERDE NEON        #22C55E  (destaques #2BE56A / #34D399) → primária / marca
+ *   LARANJA           #F97316  (destaque #FB923C) → acento secundário
+ *   URGÊNCIA          #EF4444  → token `destructive`
+ *
+ * Glow/neon via box-shadow colorido em CTAs e timer. Contraste AA preservado:
+ * neon vive em superfícies/bordas/números grandes, nunca em texto pequeno.
+ */
+@theme {
+  --color-background: #0b0f14;
+  --color-foreground: #e6edf3;
+
+  --color-card: #161b22;
+  --color-card-foreground: #e6edf3;
+
+  /* Primária: verde neon + escala de tons */
+  --color-primary: #22c55e;
+  --color-primary-foreground: #06140b;
+  --color-primary-50: #0f2417; /* superfície esverdeada escura (chip/realce) */
+  --color-primary-100: #14361f; /* borda/realce sutil sobre escuro */
+  --color-primary-600: #22c55e;
+  --color-primary-700: #16a34a;
+  --color-primary-900: #2be56a; /* brilho neon p/ texto/realce */
+
+  --color-secondary: #1c2230;
+  --color-secondary-foreground: #cdd6e0;
+
+  --color-muted: #1c2230;
+  --color-muted-foreground: #8b97a7;
+
+  /* Accent: laranja vibrante + escala */
+  --color-accent: #f97316;
+  --color-accent-foreground: #1a0c02;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+
+  /* Sucesso: verde (mesma família da marca) */
+  --color-success: #2be56a;
+  --color-success-foreground: #06140b;
+
+  /* Destrutivo / urgência: vermelho */
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #2a3340;
+  --color-input: #2a3340;
+  --color-ring: #2be56a;
+
+  /* Radius arredondado chunky (botões pill) */
+  --radius: 0.875rem;
+
+  /* Sombras com glow neon */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-cta: 0 0 0 1px rgba(34, 197, 94, 0.35),
+    0 6px 22px rgba(34, 197, 94, 0.4), 0 0 30px rgba(43, 229, 106, 0.25);
+  --shadow-cta-orange: 0 0 0 1px rgba(249, 115, 22, 0.4),
+    0 6px 22px rgba(249, 115, 22, 0.45), 0 0 30px rgba(251, 146, 60, 0.3);
+  --shadow-champion: 0 0 0 1px rgba(249, 115, 22, 0.6),
+    0 0 40px rgba(249, 115, 22, 0.35), 0 12px 40px rgba(0, 0, 0, 0.6);
+
+  /* Fontes via next/font (variáveis injetadas no <html>) */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  /* Fundo escuro com auréolas radiais sutis verde/laranja (nada branco). */
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(900px 500px at 12% -8%, rgba(34, 197, 94, 0.1), transparent 60%),
+    radial-gradient(800px 500px at 100% 110%, rgba(249, 115, 22, 0.09), transparent 60%);
+  background-attachment: fixed;
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+ * Keyframes das microinterações. Cada uma tem fallback no bloco
+ * prefers-reduced-motion mais abaixo (estado final idêntico, sem movimento).
+ * ───────────────────────────────────────────────────────────────────────── */
+
+/* A — float sutil da marca */
+@keyframes pc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* D — pulse+scale do número do timer a cada tick */
+@keyframes pc-tick-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* F — estremecer do timer nos últimos 3s */
+@keyframes pc-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+/* J — entrada das linhas do ranking (fade+slide de baixo) */
+@keyframes pc-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* L — micro-pop do vencedor */
+@keyframes pc-pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* I — toast slide-in */
+@keyframes pc-toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* H — checkmark desenhando */
+@keyframes pc-check-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* O — troféu bounce (scale + leve rotação) */
+@keyframes pc-trophy-bounce {
+  0% { transform: scale(0.4) rotate(-12deg); opacity: 0; }
+  55% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+  75% { transform: scale(0.95) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* P — chip de jogador entrando no lobby (pop + slide) */
+@keyframes pc-chip-in {
+  from { opacity: 0; transform: scale(0.85) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* halo pulsante sob o campeão */
+@keyframes pc-halo {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.06); }
+}
+
+/* pulso de glow neon (CTA principal) */
+@keyframes pc-glow-pulse {
+  0%, 100% { box-shadow: var(--shadow-cta); }
+  50% { box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.5), 0 8px 28px rgba(34, 197, 94, 0.55), 0 0 40px rgba(43, 229, 106, 0.4); }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+ * Utilitários de animação (classes aplicadas nos componentes)
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.pc-float { animation: pc-float 3s ease-in-out infinite; }
+.pc-tick-pop { animation: pc-tick-pop 0.2s ease-out; }
+.pc-shake { animation: pc-shake 0.4s ease-in-out infinite; }
+.pc-rise { animation: pc-rise 0.25s ease-out both; }
+.pc-chip-in { animation: pc-chip-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.pc-pop { animation: pc-pop 0.35s ease-out; }
+.pc-toast-in { animation: pc-toast-in 0.2s ease-out; }
+.pc-trophy-bounce { animation: pc-trophy-bounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.pc-halo { animation: pc-halo 2s ease-in-out infinite; }
+
+/* Marca bicolor: "Jogo do" verde neon + "Palpite" laranja — sólido, sem gradiente exagerado. */
+.pc-brand-green {
+  color: var(--color-primary-900);
+  text-shadow: 0 0 18px rgba(43, 229, 106, 0.45);
+}
+.pc-brand-orange {
+  color: var(--color-accent-400);
+  text-shadow: 0 0 18px rgba(249, 115, 22, 0.4);
+}
+
+/* Faixa accent superior (detalhe) — usada no card de pergunta */
+.pc-accent-bar {
+  border-top: 3px solid var(--color-accent-500);
+}
+
+/* Tile de um caractere do código da sala (estilo OTP) — mono grande + glow verde */
+.pc-code-tile {
+  color: var(--color-primary-900);
+  border: 1px solid var(--color-primary-100);
+  background:
+    linear-gradient(180deg, rgba(34, 197, 94, 0.12), rgba(34, 197, 94, 0.04));
+  box-shadow:
+    inset 0 0 0 1px rgba(43, 229, 106, 0.08),
+    0 0 16px rgba(43, 229, 106, 0.18);
+  text-shadow: 0 0 14px rgba(43, 229, 106, 0.5);
+}
+
+/* Avatar circular do jogador no chip — preenchido por cor inline (verde/laranja) */
+.pc-avatar {
+  color: #06140b;
+  text-shadow: none;
+}
+
+/* CTA verde neon: fundo sólido vibrante + glow pulsante */
+.pc-cta {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  box-shadow: var(--shadow-cta);
+  animation: pc-glow-pulse 2.4s ease-in-out infinite;
+}
+.pc-cta:hover { background-color: var(--color-primary-900); }
+.pc-cta:active { transform: scale(0.98); }
+
+/* CTA laranja (palpite): fundo laranja + glow laranja */
+.pc-cta-orange {
+  background-color: var(--color-accent-500);
+  color: var(--color-accent-foreground);
+  box-shadow: var(--shadow-cta-orange);
+}
+.pc-cta-orange:hover { background-color: var(--color-accent-400); }
+.pc-cta-orange:active { transform: scale(0.98); }
+
+.pc-shadow-card { box-shadow: var(--shadow-card); }
+.pc-shadow-champion { box-shadow: var(--shadow-champion); }
+
+/* Glow neon no número do timer conforme urgência (aplicado por classe utilitária) */
+.pc-glow-green { text-shadow: 0 0 20px rgba(43, 229, 106, 0.55); }
+.pc-glow-orange { text-shadow: 0 0 20px rgba(251, 146, 60, 0.6); }
+.pc-glow-red { text-shadow: 0 0 22px rgba(239, 68, 68, 0.65); }
+
+/* ─────────────────────────────────────────────────────────────────────────
+ * Reduced motion — zera todo movimento decorativo. Estado final idêntico.
+ * ───────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pc-float,
+  .pc-tick-pop,
+  .pc-shake,
+  .pc-rise,
+  .pc-chip-in,
+  .pc-pop,
+  .pc-toast-in,
+  .pc-trophy-bounce,
+  .pc-halo,
+  .pc-cta {
+    animation: none !important;
+  }
+  /* checkmark aparece desenhado por completo, sem traçar */
+  .pc-check-path { stroke-dashoffset: 0 !important; }
+  /* ranking + chips: garante visibilidade sem o estado inicial do `both` */
+  .pc-rise,
+  .pc-chip-in { opacity: 1 !important; transform: none !important; }
+  body { background-attachment: scroll; }
+}

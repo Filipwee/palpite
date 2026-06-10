@@ -1,0 +1,98 @@
+# BASH LOG
+Atualizado: 2026-05-29 (template inicial)
+
+(vazio — projeto novo)
+- 2026-06-09 09:46:03 | `node --version; npm --version; echo \`
+- 2026-06-09 09:49:24 | `cat > package.json <<'EOF'\n{\n  \`
+- 2026-06-09 09:50:53 | `npm install 2>&1 | tail -20`
+- 2026-06-09 09:51:05 | `npm run typecheck 2>&1 | tail -30`
+- 2026-06-09 09:51:54 | `npm run build 2>&1 | tail -35`
+- 2026-06-09 09:52:15 | `npm run lint 2>&1 | tail -15; echo \`
+- 2026-06-09 10:05:33 | `npm install @supabase/supabase-js @supabase/ssr 2>&1 | tail -8`
+- 2026-06-09 10:05:45 | `npm run typecheck 2>&1 | tail -25`
+- 2026-06-09 10:06:42 | `npm run build 2>&1 | tail -25; echo \`
+- 2026-06-09 10:12:34 | `npm pkg set scripts.test=\`
+- 2026-06-09 10:12:44 | `npm run test -- --run 2>&1 | tail -40`
+- 2026-06-09 10:13:49 | `npm run typecheck 2>&1 | tail -15; echo \`
+- 2026-06-09 13:19:14 | `npm run test -- --run 2>&1 | tail -8; echo \`
+- 2026-06-09 13:32:14 | `echo \`
+- 2026-06-09 13:32:31 | `cat supabase/migrations/001_init_schema.sql supabase/migrations/002_rls_policies.sql supabase/migrations/003_enable_realtime.sql > supabase/_setup_all.sql\necho \`
+- 2026-06-09 14:12:39 | `node -e '\nconst fs=require(\`
+- 2026-06-09 14:15:52 | `node -e '\nconst fs=require(\`
+- 2026-06-09 14:16:19 | `npx --yes supabase@latest gen types typescript --project-id jsctsvvtwylxbzzfrrin > types/db.generated.ts 2>types/.gen-err.txt; echo \`
+- 2026-06-09 14:16:30 | `rm -f types/db.generated.ts types/.gen-err.txt; echo \`
+- 2026-06-09 14:47:21 | `npm install @radix-ui/react-progress 2>&1 | tail -3\necho \`
+- 2026-06-09 14:47:37 | `npm run build 2>&1 | tail -25`
+- 2026-06-09 14:48:43 | `npm run build 2>&1 | tail -25`
+- 2026-06-09 14:50:04 | `npm run test -- --run 2>&1 | tail -6; echo \`
+- 2026-06-09 14:50:19 | `node -e '\nconst fs=require(\`
+- 2026-06-09 14:50:27 | `cat supabase/migrations/004_round_timer.sql`
+- 2026-06-09 15:00:21 | `node -e '\nconst fs=require(\`
+- 2026-06-09 15:00:27 | `npm run dev`
+- 2026-06-09 15:00:38 | `sleep 6; cat \`
+- 2026-06-09 20:05:12 | `echo \`
+- 2026-06-09 20:15:43 | `npm run test -- --run 2>&1 | tail -6; echo \`
+- 2026-06-09 20:16:56 | `npm run typecheck 2>&1 | tail -6; echo \`
+- 2026-06-09 20:17:06 | `cat supabase/migrations/005_questions_bank.sql`
+- 2026-06-09 20:21:29 | `node -e '\nconst fs=require(\`
+- 2026-06-09 20:21:44 | `npx --yes kill-port 3000 2>/dev/null; echo \`
+- 2026-06-09 20:21:53 | `npm run dev`
+- 2026-06-09 20:22:06 | `sleep 6; cat \`
+- 2026-06-09 20:25:34 | `grep -iE \`
+- 2026-06-09 20:25:55 | `cd actions\nfor f in *.ts; do\n  if head -1 \`
+- 2026-06-09 20:27:10 | `npm run typecheck 2>&1 | tail -4; echo \`
+- 2026-06-09 20:30:49 | `tail -40 \`
+- 2026-06-09 20:31:09 | `npx --yes kill-port 3000 2>/dev/null; rm -rf .next; echo \`
+- 2026-06-09 20:31:14 | `npm run dev`
+- 2026-06-09 20:31:51 | `sleep 8; tail -8 \`
+- 2026-06-09 20:32:18 | `for path in \`
+- 2026-06-09 20:44:30 | `npx --yes kill-port 3000 2>/dev/null; echo \`
+- 2026-06-09 20:44:50 | `ls \`
+- 2026-06-09 20:48:23 | `node -e '\nconst fs=require(\`
+- 2026-06-09 20:49:05 | `cd \`
+- 2026-06-09 20:49:11 | `cd \`
+- 2026-06-09 20:49:36 | `sleep 8; tail -6 \`
+- 2026-06-09 21:27:09 | `cd \`
+- 2026-06-09 21:28:12 | `cd \`
+- 2026-06-09 21:28:21 | `cat \`
+- 2026-06-09 23:11:35 | `node -e '\nconst fs=require(\`
+- 2026-06-09 23:11:47 | `cd \`
+- 2026-06-09 23:11:56 | `cd \`
+- 2026-06-09 23:12:25 | `sleep 8; tail -5 \`
+- 2026-06-09 23:20:41 | `cd \`
+- 2026-06-09 23:21:18 | `node -e '\nconst fs=require(\`
+- 2026-06-09 23:21:51 | `grep -iE \`
+- 2026-06-09 23:25:02 | `cd \`
+- 2026-06-09 23:25:13 | `cd \`
+- 2026-06-09 23:25:37 | `sleep 8; tail -4 \`
+- 2026-06-09 23:54:00 | `cd \`
+- 2026-06-09 23:54:06 | `cat \`
+- 2026-06-10 00:01:01 | `node -e '\nconst fs=require(\`
+- 2026-06-10 00:01:10 | `cd \`
+- 2026-06-10 00:01:15 | `cd \`
+- 2026-06-10 00:01:35 | `sleep 8; tail -4 \`
+- 2026-06-10 01:11:38 | `cd \`
+- 2026-06-10 01:12:23 | `cd \`
+- 2026-06-10 01:12:29 | `cd \`
+- 2026-06-10 01:12:52 | `sleep 8; tail -4 \`
+- 2026-06-10 01:30:44 | `cd \`
+- 2026-06-10 01:30:50 | `cd \`
+- 2026-06-10 01:31:12 | `sleep 8; tail -4 \`
+- 2026-06-10 01:42:49 | `cd \`
+- 2026-06-10 01:42:55 | `cd \`
+- 2026-06-10 01:43:16 | `sleep 8; curl -s -o /dev/null -w \`
+- 2026-06-10 01:54:32 | `cd \`
+- 2026-06-10 01:54:39 | `cd \`
+- 2026-06-10 01:55:05 | `sleep 8; curl -s -o /dev/null -w \`
+- 2026-06-10 02:00:03 | `node -e '\nconst fs=require(\`
+- 2026-06-10 02:02:35 | `cd \`
+- 2026-06-10 02:02:40 | `cd \`
+- 2026-06-10 02:04:28 | `cd \`
+- 2026-06-10 02:04:33 | `cd \`
+- 2026-06-10 02:05:06 | `sleep 6; tail -5 \`
+- 2026-06-10 02:15:36 | `cd \`
+- 2026-06-10 02:16:00 | `cd \`
+- 2026-06-10 02:23:18 | `node -e '\nconst fs=require(\`
+- 2026-06-10 02:24:53 | `cd \`
+- 2026-06-10 02:29:20 | `cd \`
+- 2026-06-10 02:32:00 | `cd \`
