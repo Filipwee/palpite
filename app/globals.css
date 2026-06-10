@@ -190,6 +190,17 @@ body {
   text-shadow: 0 0 18px rgba(249, 115, 22, 0.4);
 }
 
+/* Marca squircle estilo duvido.fun: fundo verde neon sólido + letra "P". */
+.pc-logo {
+  color: var(--color-primary-foreground);
+  background: linear-gradient(160deg, #2be56a, #16a34a);
+  line-height: 1;
+  box-shadow:
+    0 0 0 1px rgba(34, 197, 94, 0.35),
+    0 6px 22px rgba(34, 197, 94, 0.4),
+    0 0 30px rgba(43, 229, 106, 0.3);
+}
+
 /* Faixa accent superior (detalhe) — usada no card de pergunta */
 .pc-accent-bar {
   border-top: 3px solid var(--color-accent-500);
