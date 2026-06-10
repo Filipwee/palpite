@@ -4,7 +4,6 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 
 import { createRoom } from "@/actions/create-room";
-import { Logo } from "@/components/brand/logo";
 import { SoundToggle } from "@/components/room/sound-toggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,9 +66,8 @@ export default function HomePage() {
     <main className="relative flex min-h-screen flex-col items-center justify-center gap-8 p-6">
       <SoundToggle className="absolute right-4 top-4" />
 
-      <div className="flex flex-col items-center text-center">
-        <Logo size={72} className="pc-float" />
-        <h1 className="mt-4 font-extrabold tracking-tight [font-size:clamp(2.25rem,9vw,3.5rem)]">
+      <div className="text-center">
+        <h1 className="mt-1 font-extrabold tracking-tight [font-size:clamp(2.25rem,9vw,3.5rem)]">
           <span className="pc-brand-green">Jogo do </span>
           <span className="pc-brand-orange">Palpite</span>
         </h1>
